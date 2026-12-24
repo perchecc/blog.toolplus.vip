@@ -1,0 +1,415 @@
+---
+import { skills } from '../../data/ai'
+
+import { Icon } from 'astro-pure/user'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  meta={{
+    title: '产品负责人工作流 · 使用说明',
+    description:
+      '我的五个产品工作流入口：规划产品路线、评估新需求、编写 PRD、记录研发变更与上线检查。'
+  }}
+>
+  <main class='workflow'>
+    <a class='back-link' href='/ai'>返回 AI 门户</a>
+    <header class='guide-header'>
+      <p class='eyebrow'>PRODUCT LEAD WORKFLOW</p>
+      <h1>产品负责人工作流</h1>
+      <p>从想法到交付，每个场景都有一个清晰的入口。</p>
+    </header>
+    <div class='start-note'>
+      <Icon name='info' />
+      <p>
+        这是我的个人工作流使用说明。复制指令后，在已安装对应 Skills 的 Codex 中使用。每次带上<strong
+          >产品名称、目标版本、本次任务、最新资料</strong
+        >。
+      </p>
+    </div>
+    <section class='routes' aria-labelledby='routes-title'>
+      <h2 id='routes-title'>先选当前场景</h2>
+      <div class='scenario-grid'>
+        <a href='#product-roadmap'
+          ><strong>新版本立项</strong><span>规划产品路线，再编写 PRD</span></a
+        >
+        <a href='#review-feature'
+          ><strong>尚未决定的新需求</strong><span>先评估，决定后记录研发变更</span></a
+        >
+        <a href='#change-review'
+          ><strong>已决定的版本调整</strong><span>直接记录变更，上线前核对交付</span></a
+        >
+      </div>
+    </section>
+    <section id='skill-guide' aria-labelledby='guide-title'>
+      <h2 id='guide-title'>五个入口，按需使用</h2>
+      <nav class='skill-nav' aria-label='工作流目录'>
+        {skills.map((skill) => <a href={`#${skill.id}`}>{skill.title}</a>)}
+      </nav>
+      {
+        skills.map((skill) => (
+          <article class='skill-guide' id={skill.id}>
+            <div class='skill-heading'>
+              <>
+                <Icon name={skill.icon} />
+                <h3>{skill.title}</h3>
+                <code>{`$${skill.id}`}</code>
+              </>
+            </div>
+            <dl>
+              <>
+                <div>
+                  <>
+                    <dt>什么时候用</dt>
+                    <dd>{skill.when}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>准备什么</dt>
+                    <dd>{skill.input}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>得到什么</dt>
+                    <dd>{skill.output}</dd>
+                  </>
+                </div>
+              </>
+            </dl>
+            <div class='prompt-box'>
+              <>
+                <div class='prompt-heading'>
+                  <>
+                    <span>复制后，替换为自己的产品与资料</span>
+                    <button
+                      type='button'
+                      data-copy={skill.id}
+                      aria-label={`复制${skill.title}的指令`}
+                    >
+                      复制指令
+                    </button>
+                  </>
+                </div>
+                <p id={`prompt-${skill.id}`}>{skill.prompt}</p>
+              </>
+            </div>
+            {skill.id === 'write-prd' && (
+              <p class='tip'>
+                已有
+                PRD：说明「保留结构，补齐遗漏并追加修订记录」。只想找问题：加上「只审阅，暂不修改文件」。
+              </p>
+            )}
+            {skill.id === 'change-review' && (
+              <p class='tip'>
+                后续补录评审结论时，继续引用原 CR 编号，并说明测试和原型的实际状态。
+              </p>
+            )}
+          </article>
+        ))
+      }
+      <p id='copy-status' class='copy-status' role='status' aria-live='polite'></p>
+    </section>
+    <section class='guide-bottom' aria-labelledby='examples-title'>
+      <h2>路线图怎么看、怎么更新</h2>
+      <p>泳道图横向看版本、纵向看能力主题；范围矩阵核对每版纳入内容，以及评审、实施和测试状态。排期未定时只展示阶段，候选能力不代表承诺。</p>
+      <p>创建路线图直接用 product-roadmap；新增、取消或跨版本调整用 change-review；收到测试结果用 release-review。提供最新总览和资料，两张图会一起更新。</p>
+      <h2 id='examples-title'>从示例开始</h2>
+      <p>以下产品、决定和规则均为演练示例；正式项目请提供真实资料。</p>
+      <div class='example-links'>
+        <a href='/ai/examples/产品总览.html'>查看 HTML 产品总览</a><a href='/ai/prd-example'
+          >阅读示例 PRD</a
+        ><a href='/ai/examples/PRD-大屏-V1.0-文档v1.1.md' download>下载 Markdown PRD</a>
+      </div>
+      <h2>资料怎么维护</h2>
+      <ul>
+        <li>
+          <strong>产品总览</strong>看方向、版本范围与变更动态；<strong>PRD</strong
+          >看研发和验收细节。
+        </li><li>
+          <strong>CR</strong>记录改了什么、为什么以及影响哪里；<strong>原型</strong
+          >记录页面与交互，以实际修改状态为准。
+        </li><li>
+          换到新的 Codex 任务时，提供最新文件或可访问路径。同一变更继续使用原 CR 编号。
+        </li><li>产品版本和文档版本分别维护；PRD 修订保留旧版，并更新总览里的最新链接。</li>
+      </ul>
+      <p class='tip'>
+        AI 建议需要你作出决定；评审通过不等于实现完成；生成测试场景不等于执行了测试。
+      </p>
+      <details>
+        <summary>关于这套 Skills</summary><p>
+          五个个人入口按需复用 pm-skills
+          中的需求分析、优先级判断、PRD、WWA、测试场景、会议整理、路线图与风险预演能力，不绑定项目协作平台。
+        </p><p>
+          本页采用自然语言和 <code>$技能名</code> 的用法。Claude 的 slash commands 不直接作为这套 Codex
+          工作流的入口。访问本页不会自动安装 Skills。
+        </p><p>
+          方法来源：<a
+            href='https://github.com/phuryn/pm-skills'
+            target='_blank'
+            rel='noopener noreferrer'>phuryn/pm-skills</a
+          >；个人适配版本 1.1.0。
+        </p>
+      </details>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const prompt = document.getElementById(`prompt-${button.dataset.copy}`)
+      const status = document.getElementById('copy-status')
+      if (!prompt || !status) return
+      try {
+        await navigator.clipboard.writeText(prompt.textContent?.trim() || '')
+        button.textContent = '已复制'
+        status.textContent = '指令已复制，可以粘贴到 Codex 使用。'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(prompt)
+        const selection = window.getSelection()
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+        button.textContent = '请手动复制'
+        status.textContent = '浏览器未允许自动复制，已选中指令，请手动复制。'
+      }
+    })
+  })
+</script>
+
+<style>
+  .workflow {
+    max-width: 850px;
+    margin: 0 auto 50px;
+  }
+  .back-link {
+    color: hsl(var(--primary));
+    font-size: 14px;
+  }
+  .guide-header {
+    margin: 35px 0 25px;
+  }
+  .eyebrow {
+    color: hsl(var(--primary));
+    letter-spacing: 0.18em;
+    font-size: 11px;
+  }
+  h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 8px 0 10px;
+  }
+  .guide-header > p:last-child {
+    color: hsl(var(--muted-foreground));
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 650;
+    margin: 28px 0 15px;
+  }
+  .start-note {
+    display: flex;
+    gap: 12px;
+    padding: 17px 20px;
+    background: hsl(var(--muted));
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .start-note > :global(svg) {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: hsl(var(--primary));
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .scenario-grid a {
+    padding: 17px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 9px;
+  }
+  .scenario-grid strong,
+  .scenario-grid span {
+    display: block;
+  }
+  .scenario-grid strong {
+    font-size: 14px;
+  }
+  .scenario-grid span {
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+    margin-top: 7px;
+    line-height: 1.7;
+  }
+  .skill-nav {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .skill-nav a {
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .skill-guide {
+    scroll-margin-top: 95px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+  .skill-guide:target {
+    border-color: hsl(var(--primary));
+  }
+  .skill-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-heading > :global(svg) {
+    color: hsl(var(--primary));
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .skill-heading code {
+    margin-left: auto;
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+  }
+  dl {
+    margin: 17px 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    margin-top: 5px;
+  }
+  dt {
+    color: hsl(var(--muted-foreground));
+  }
+  .prompt-box {
+    background: hsl(var(--muted));
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .prompt-heading {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid hsl(var(--border));
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+  }
+  button {
+    color: hsl(var(--primary));
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .prompt-box > p {
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.9;
+    user-select: text;
+  }
+  .tip,
+  .guide-bottom > p,
+  details {
+    color: hsl(var(--muted-foreground));
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .tip {
+    margin-top: 15px;
+  }
+  .example-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: hsl(var(--primary));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  ul {
+    padding-left: 20px;
+    list-style: disc;
+    line-height: 1.9;
+    font-size: 14px;
+  }
+  li {
+    margin: 9px 0;
+  }
+  details {
+    border-top: 1px solid hsl(var(--border));
+    margin-top: 26px;
+    padding-top: 18px;
+  }
+  details p {
+    margin-top: 12px;
+  }
+  details a {
+    color: hsl(var(--primary));
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .copy-status {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    font-size: 13px;
+    z-index: 60;
+    max-width: 90vw;
+    width: max-content;
+  }
+  .copy-status:not(:empty) {
+    padding: 12px 18px;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
+  @media (max-width: 640px) {
+    .scenario-grid {
+      grid-template-columns: 1fr;
+    }
+    .skill-guide {
+      padding: 18px;
+    }
+    .skill-heading code {
+      width: 100%;
+      margin-left: 0;
+    }
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+    .prompt-heading {
+      align-items: flex-start;
+    }
+  }
+</style>

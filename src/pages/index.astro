@@ -13,6 +13,7 @@ import config from '@/site-config'
 
 const frontend = [
   'TypeScript',
+  'Astro',
   'Vite',
   'Vue',
   '鸿蒙Next',
@@ -23,7 +24,10 @@ const frontend = [
   'SSG',
   'Webpack'
 ]
-const backend = ['Vercel', 'NestJS','Openresty']
+const backend = ['NestJS', 'OpenResty']
+const deployment = ['Cloudflare', 'Vercel']
+const ai = ['Codex', 'ChatGPT', 'Skills 工作流']
+const product = ['产品路线图', '需求评估', 'PRD 编写', '研发变更', '上线检查']
 const pmp = ['PMI-PMP 持证','高项在考']
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -76,7 +80,11 @@ if (!images[imagePath])
       <Section title='技能点'>
         <SkillLayout title='前端' skills={frontend} />
         <SkillLayout title='后端' skills={backend} />
+        <SkillLayout title='部署运维' skills={deployment} />
         <SkillLayout title='项目管理' skills={pmp} />
+        <SkillLayout title='产品管理' skills={product} />
+        <SkillLayout title='AI 实践' skills={ai} />
+        <Button title='查看我的 AI 工具、Skills 与作品' href='/ai' variant='ahead' class='w-fit self-end mt-2' />
       </Section>
 
       {

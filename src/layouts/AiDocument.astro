@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+interface Props {
+  frontmatter: { title: string; description?: string }
+}
+const { frontmatter } = Astro.props
+---
+
+<BaseLayout meta={{ title: frontmatter.title, description: frontmatter.description }}>
+  <main class='ai-document'>
+    <nav aria-label='示例文档导航'>
+      <a href='/ai'>返回 AI 门户</a><a href='/ai/product-workflow'>工作流使用说明</a><a
+        href='/ai/examples/PRD-大屏-V1.0-文档v1.1.md'
+        download>下载 Markdown</a>
+    </nav>
+    <article class='prose max-w-none'><slot /></article>
+  </main>
+</BaseLayout>
+<style>
+  .ai-document {
+    max-width: 850px;
+    margin: 0 auto 50px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: hsl(var(--primary));
+    margin-bottom: 30px;
+  }
+  article {
+    line-height: 1.9;
+  }
+  article :global(table) {
+    display: block;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  article :global(th),
+  article :global(td) {
+    min-width: 80px;
+    padding: 10px;
+  }
+  article :global(h1) {
+    font-size: clamp(25px, 5vw, 34px);
+  }
+  a:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
+</style>

@@ -24,7 +24,7 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  site: 'https://blog.toolplus.vip',
+  site: 'https://blog.perche.cc',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',
@@ -33,7 +33,7 @@ export default defineConfig({
   server: { host: true },
 
   // [Adapter]
-  // Static output for EdgeOne Pages
+  // Static output for Cloudflare Pages
   output: 'static',
 
   // [Assets]
