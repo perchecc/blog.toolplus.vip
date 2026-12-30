@@ -1,0 +1,121 @@
+{
+  "name": "鲸鱼阅读",
+  "tagline": "专注阅读 · 74 个组件",
+  "description": "本页下方「设计系统」可直接搜索和试用组件。39 个组件用于阅读页，另有 35 个参考微信读书。点击组件名称查看用法和代码。",
+  "seed": {
+    "colorPrimary": "#2779d3",
+    "colorPrimaryBg": "#eaf3ff",
+    "colorLink": "#2779d3",
+    "colorInfo": "#2779d3",
+    "colorTextBase": "#303236",
+    "colorBgBase": "#ffffff",
+    "fontFamily": "-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Hiragino Sans GB\",Arial,sans-serif",
+    "fontFamilyCode": "\"SFMono-Regular\",Menlo,Consolas,\"PingFang SC\",\"Microsoft YaHei\",monospace",
+    "fontSize": 20,
+    "borderRadius": 9
+  },
+  "logo": {
+    "primary": "logos/whale.svg",
+    "alternates": [
+      "logos/whale-night.svg"
+    ],
+    "notes": "页眉标志宽 28 px，窄屏为 24 px。深色纸面使用浅蓝版本。"
+  },
+  "colors": [
+    {
+      "role": "accent",
+      "name": "鲸鱼蓝",
+      "usage": "品牌、当前章节和键盘焦点。",
+      "hex": "#2779d3"
+    },
+    {
+      "role": "background",
+      "name": "书页白",
+      "usage": "连续阅读纸面与浮层。",
+      "hex": "#ffffff"
+    },
+    {
+      "role": "surface",
+      "name": "雾灰",
+      "usage": "纸面两侧的安静留白。",
+      "hex": "#f3f5f7"
+    },
+    {
+      "role": "foreground",
+      "name": "墨黑",
+      "usage": "文章标题和小节标题。",
+      "hex": "#1d2128"
+    },
+    {
+      "role": "foreground",
+      "name": "正文灰",
+      "usage": "长段落与表格文字。",
+      "hex": "#303236"
+    },
+    {
+      "role": "muted",
+      "name": "石板灰",
+      "usage": "目录图标和辅助操作。",
+      "hex": "#626974"
+    },
+    {
+      "role": "border",
+      "name": "分隔灰",
+      "usage": "页眉和篇目之间的细线。",
+      "hex": "#eaecef"
+    },
+    {
+      "role": "accent-secondary",
+      "name": "选文蓝",
+      "usage": "正文选区的底色。",
+      "hex": "#c8e3ff"
+    }
+  ],
+  "typography": {
+    "display": {
+      "family": "PingFang SC",
+      "fallbacks": [
+        "Microsoft YaHei",
+        "Hiragino Sans GB",
+        "sans-serif"
+      ],
+      "weights": [
+        600
+      ]
+    },
+    "body": {
+      "family": "PingFang SC",
+      "fallbacks": [
+        "Microsoft YaHei",
+        "Hiragino Sans GB",
+        "sans-serif"
+      ],
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "fallbacks": [
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ],
+      "weights": [
+        400
+      ]
+    }
+  },
+  "layout": {
+    "radius": "9px",
+    "borderWeight": "1px",
+    "spacing": "正文行距 1.94，段后 1.08 em。",
+    "postureRules": [
+      "连续阅读默认 20 px。1440 px 宽的屏幕上，正文约 691 px，每行约 33 个汉字。",
+      "双栏默认 18 px。宽度低于 1050 px 或高度低于 560 px 时回到连续阅读。",
+      "专注模式隐藏顶栏和工具栏。选文、笔记与复盘示例只放在组件库。"
+    ]
+  }
+}

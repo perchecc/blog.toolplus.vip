@@ -1,0 +1,34 @@
+---
+import { ui } from './ui'
+---
+
+<div class='controls'>
+  <label class='sort'
+    ><select id='sort' aria-label='排序方式'
+      ><option value='new'>最近更新</option><option value='old'>最早发布</option><option
+        value='time'>阅读时长</option
+      ></select
+    ><Fragment set:html={ui.icon('down', 17)} /></label
+  >
+  <div class='tabs' aria-label='展示方式'>
+    <button data-view='A' title='封面书架' aria-label='封面书架'
+      ><svg width='20' height='20' viewBox='0 0 20 20' fill='currentColor'
+        ><rect x='1.5' y='1.5' width='7' height='7' rx='1.4'></rect><rect
+          x='11.5'
+          y='1.5'
+          width='7'
+          height='7'
+          rx='1.4'></rect><rect x='1.5' y='11.5' width='7' height='7' rx='1.4'></rect><rect
+          x='11.5'
+          y='11.5'
+          width='7'
+          height='7'
+          rx='1.4'></rect></svg
+      ></button
+    >
+    <button data-view='B' title='分集目录' aria-label='分集目录'
+      ><Fragment set:html={ui.icon('library', 21)} /></button
+    ><button data-view='C' title='文章列表' aria-label='文章列表'
+      ><Fragment set:html={ui.icon('toc', 21)} /></button>
+  </div>
+</div>

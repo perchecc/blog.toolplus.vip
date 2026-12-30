@@ -1,135 +1,132 @@
 ---
-import { Image } from 'astro:assets'
+import { shelfData, type Book } from '../data/books'
 
-import { Quote } from 'astro-pure/advanced'
-import { PostPreview } from 'astro-pure/components/pages'
-import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
-import PageLayout from '@/layouts/BaseLayout.astro'
-import ProjectCard from '@/components/home/ProjectCard.astro'
-import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
-import config from '@/site-config'
+import Layout from '@/layouts/Whale.astro'
+import ArticleRow from '@/components/whale/ArticleRow.astro'
+import Chapters from '@/components/whale/Chapters.astro'
+import Cover from '@/components/whale/Cover.astro'
+import Panel from '@/components/whale/Panel.astro'
+import { ui } from '@/components/whale/ui'
+import Views from '@/components/whale/Views.astro'
 
-const frontend = [
-  'TypeScript',
-  'Astro',
-  'Vite',
-  'Vue',
-  '鸿蒙Next',
-  'Uniapp',
-  'Svelte',
-  '微信小程序',
-  '微信公众号',
-  'SSG',
-  'Webpack'
-]
-const backend = ['NestJS', 'OpenResty']
-const deployment = ['Cloudflare', 'Vercel']
-const ai = ['Codex', 'ChatGPT', 'Skills 工作流']
-const product = ['产品路线图', '需求评估', 'PRD 编写', '研发变更', '上线检查']
-const pmp = ['PMI-PMP 持证','高项在考']
-const MAX_POSTS = 10
-const allPosts = await getBlogCollection()
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
-
-const imagePath = config.logo.src
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
-)
-if (!images[imagePath])
-  throw new Error(
-    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
-  )
+const { books, articles, latest } = await shelfData()
+const visible = books
+  .filter((book) => book.entries.length)
+  .sort((a, b) => b.updated - a.updated || a.index - b.index)
+const attrs = (b: Book) => ({
+  'data-updated': b.updated,
+  'data-published': b.published,
+  'data-minutes': b.minutes
+})
+const summary = (b: Book) => b.entries.length + ' 篇文章　·　约 ' + b.minutes + ' 分钟'
 ---
 
-<PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
-  <main class='flex w-full flex-col items-center'>
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
-      <Image
-        src={images[imagePath]()}
-        alt={config.logo.alt || 'Profile'}
-        class='h-28 w-auto rounded-full border p-1'
-        loading='eager'
-        fetchpriority='high'
-      />
-
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-medium'>{config.author}</h1>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3 items-center'>
-          <Label title='Nanjing'>
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
-          <!-- <Label title='Github' as='a' href='https://github.com/perchecc' target='_blank'>
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label> -->
+<Layout page='shelf' title='书架' description='鲸鱼阅读，按主题浏览技术文章与实践笔记。'>
+  {
+    latest && (
+      <section class='hero'>
+        <div class='date'>
+          <>
+            <span>最新发布</span>
+            <time>{latest.date}</time>
+          </>
         </div>
-      </div>
-    </section>
-    <Quote class='mb-1rem mt-[-1.5rem]' />
-    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
-      <Section title=''>
-        <Card>
-          <p class='text-muted-foreground font-bold'>央企TL / PO</p>
-          <p class='text-muted-foreground'>
-            10年码力｜6年政企项目管理经验
-          </p>
-        </Card>
-      </Section>
-
-      <Section title='技能点'>
-        <SkillLayout title='前端' skills={frontend} />
-        <SkillLayout title='后端' skills={backend} />
-        <SkillLayout title='部署运维' skills={deployment} />
-        <SkillLayout title='项目管理' skills={pmp} />
-        <SkillLayout title='产品管理' skills={product} />
-        <SkillLayout title='AI 实践' skills={ai} />
-        <Button title='查看我的 AI 工具、Skills 与作品' href='/ai' variant='ahead' class='w-fit self-end mt-2' />
-      </Section>
-
-      {
-        allPostsByDate.length > 0 && (
-          <Section title='最近发布'>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-              {allPostsByDate.map((p) => (
-                <li class='flex flex-col gap-x-2 sm:flex-row'>
-                  <PostPreview post={p} />
-                </li>
-              ))}
-            </ul>
-            <Button title='更多' class='w-fit self-end' href='/blog' variant='ahead' />
-          </Section>
-        )
-      }
-
-      <!-- <Section title='Website List'>
-        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Do not go gentle into that good night'
-            imagePath='/src/assets/projects/1.avif'
-          />
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Old age burn and rave at close of day'
-            imagePath='/src/assets/projects/2.avif'
-          />
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Rage, rage against the dying of the light'
-            imagePath='/src/assets/projects/3.avif'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='More projects'
-            subheading='Check out more projects'
-            imagePath='/src/assets/projects/4.avif'
-          />
+        <h1>{ui.parts(latest)[1]}</h1>
+        <div class='meta'>
+          <>
+            <button data-open={'book-' + latest.index}>
+              <Fragment set:html={ui.icon('book', 16)} />
+              {books[latest.index].title}
+            </button>
+            <span class='sep' />
+          </>
+          约 {latest.minutes} 分钟
         </div>
-      </Section> -->
+        <a class='primary' id='read' href={latest.url}>
+          开始阅读 <Fragment set:html={ui.icon('right', 17)} />
+        </a>
+      </section>
+    )
+  }
+  <div class='section'>
+    <div class='heading'>
+      <h2 id='label'>我的书架</h2><span id='count' aria-live='polite'
+        >{visible.length} 本 · {articles.length} 篇文章</span>
     </div>
-  </main>
-</PageLayout>
+    <Views />
+  </div>
+  <div id='results'>
+    <div id='grid'>
+      {
+        visible.map((b) => (
+          <button class='card' data-open={'book-' + b.index} {...attrs(b)}>
+            <>
+              <Cover book={b} />
+              <strong>{b.title}</strong>
+              <span class='by'>{summary(b)}</span>
+            </>
+          </button>
+        ))
+      }
+    </div>
+    <div id='volumes' hidden>
+      {
+        visible.map((b) => (
+          <section class='volume' {...attrs(b)}>
+            <button data-open={'book-' + b.index} aria-label={'查看' + b.title}>
+              <Cover book={b} />
+            </button>
+            <div>
+              <>
+                <h2>
+                  <button data-open={'book-' + b.index}>{b.title}</button>
+                </h2>
+                <span class='by'>{summary(b)}</span>
+              </>
+              <Chapters book={b} />
+            </div>
+          </section>
+        ))
+      }
+    </div>
+    <div id='articles' hidden>
+      {articles.map((article) => <ArticleRow {article} book={books[article.index]} />)}
+    </div>
+    <div class='empty' id='empty' hidden>
+      没有找到相关书籍或文章<br /><button id='clear'>清空搜索</button>
+    </div>
+  </div>
+  {
+    visible.map((b) => (
+      <Panel id={'book-' + b.index} label={'title-' + b.index}>
+        <div class='book-info'>
+          <>
+            <Cover book={b} />
+            <div>
+              <>
+                <h2 id={'title-' + b.index}>{b.title}</h2>
+                <span class='by'>{summary(b)}</span>
+              </>
+              <a class='primary' href={b.entries[0].url}>
+                开始阅读 <Fragment set:html={ui.icon('right', 15)} />
+              </a>
+            </div>
+          </>
+        </div>
+        <Chapters book={b} />
+      </Panel>
+    ))
+  }
+  <section class='latest'>
+    <div class='section'>
+      <h2>最近更新</h2><a id='all' href='/?view=articles'
+        >全部文章 <Fragment set:html={ui.icon('right', 17)} /></a>
+    </div>
+    <div id='recent'>
+      {articles.slice(0, 4).map((article) => <ArticleRow {article} book={books[article.index]} />)}
+    </div>
+  </section>
+</Layout>
+<script>
+  import '../scripts/shelf.js'
+</script>

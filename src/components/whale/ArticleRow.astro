@@ -1,0 +1,25 @@
+---
+import type { Book } from '../../data/books'
+
+import Cover from './Cover.astro'
+
+interface Props {
+  book: Book
+  article: Book['entries'][number]
+}
+const { book, article } = Astro.props
+---
+
+<a
+  class='line'
+  href={article.url}
+  data-search={[book.title, book.en, article.title, ...article.tags].join(' ').toLowerCase()}
+  data-updated={article.updated}
+  data-published={article.published}
+  data-minutes={article.minutes}
+>
+  <Cover {book} /><div>
+    <strong>{article.title}</strong><span class='by'
+      >{book.title}<span class='sep'></span>约 {article.minutes} 分钟</span>
+  </div><time>{article.date}</time>
+</a>

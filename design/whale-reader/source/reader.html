@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- 鲸鱼的博客。PC 阅读器独立设计稿 · Open Design，一套界面，可以切换连续阅读与双栏阅读。 -->
+<html lang="zh-CN" data-theme="light" data-mode="scroll">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>鲸鱼的博客 · 阅读器设计 · Open Design</title>
+<style>/*css*/</style>
+</head>
+<body>
+<iframe id="cover" title="鲸鱼的博客原首页" hidden></iframe>
+<div id="reader">
+  <!--header-->
+  <main id="sheet" aria-label="文章阅读区">
+    <div class="running"><span id="chapterName"></span></div>
+    <div id="clip"><article id="flow"></article></div>
+    <!--pager-->
+  </main>
+  <nav id="rail" aria-label="阅读工具"></nav>
+  <button data-go="focus" id="leave" aria-label="退出专注模式"></button>
+</div>
+<div id="shade" hidden></div><aside id="drawer" role="dialog" aria-modal="true" hidden></aside>
+<div id="hint" role="status"></div>
+<script>
+/*payload*/
+/*js*/
+</script>
+</body>
+</html>

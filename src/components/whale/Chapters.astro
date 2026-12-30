@@ -1,0 +1,23 @@
+---
+import type { Book } from '../../data/books'
+
+import { ui } from './ui'
+
+interface Props {
+  book: Book
+}
+const { book } = Astro.props
+---
+
+<div class='toc'><Fragment set:html={ui.icon('toc', 17)} />目录</div>
+{
+  book.entries.map((article, i) => (
+    <a class='item' href={article.url}>
+      <>
+        <span>{String(i + 1).padStart(2, '0')}</span>
+        <strong>{article.title}</strong>
+        <time>{article.minutes} 分钟</time>
+      </>
+    </a>
+  ))
+}

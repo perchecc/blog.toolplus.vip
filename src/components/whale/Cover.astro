@@ -1,0 +1,15 @@
+---
+import type { Book } from '../../data/books'
+
+import { ui } from './ui'
+
+interface Props {
+  book: Book
+}
+const { book } = Astro.props
+---
+
+<span aria-hidden='true' class={'jacket v' + book.cover}>
+  <em>Vol. {String(book.index + 1).padStart(2, '0')}</em>
+  <b>{book.title}</b><small>{book.en}</small><Fragment set:html={ui.whale} />
+</span>

@@ -1,0 +1,28 @@
+/* Optional reading patterns. Loaded by the catalog only. */
+.tile,.selection-bar{background:var(--page);box-shadow:var(--panel-shadow);border-radius:var(--radius-panel);max-width:100%;width:min(100%,var(--settings-width));text-align:left}
+.book-info,.note-row,.actions,.reading-progress,.slider,.preference,.keyrow,.inkset,.selection-bar,.summary,.ask,.locked{display:flex;gap:14px;align-items:center}
+.jacket{width:92px;aspect-ratio:5/7;background:linear-gradient(155deg,var(--cover-start),var(--cover-end));color:var(--accent-on);border-radius:1px 5px 5px 1px;padding:14px;box-shadow:inset 5px 0 6px #0002,0 4px 9px #0001;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.jacket b{font:21px/1.25 var(--serif);writing-mode:vertical-rl;letter-spacing:.1em}
+.jacket small{font-size:10px;color:inherit;letter-spacing:.18em}.jacket .logo{color:inherit;width:18px}
+.book-info>div+div{flex:1}.book-info p,.note-row small,.result small,.note small,.excerpt small,.summary small,.empty small,.font-sample small,.reading-progress small,.definition small,.compose small{display:block;font:13px/1.65 var(--sans);color:var(--muted);margin-top:5px}
+.reading-progress{gap:10px;margin-top:8px}.reading-progress small{margin:0}.reading-progress progress{height:5px;accent-color:var(--accent);width:60%;min-width:80px}
+.primary,.outline{font-size:14px;border-radius:var(--radius-round);padding:9px 20px;background:var(--accent);color:var(--page)}
+.primary:hover:not(:disabled){color:var(--page);filter:brightness(1.08)}
+.outline{border:var(--hairline);background:var(--page);color:var(--accent)}
+.volume summary,.footnote summary{cursor:pointer;font-weight:550}.volume .item{padding:10px 18px}.volume summary{padding-bottom:10px}
+.locked,.preference{width:100%;justify-content:space-between}.note-row svg,.footnote sup,.ask svg,.unit:hover{color:var(--accent)}
+.result mark,.wr-text mark{background:var(--callout);color:inherit}.slider input{accent-color:var(--accent);flex:1;min-width:0}.slider output{min-width:40px}
+.font-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}.font-sample{display:flex;flex-direction:column;position:relative;border:var(--hairline);border-radius:var(--radius-field);padding:18px 12px;gap:2px}
+.font-sample strong{font:20px var(--serif)}.font-grid .font-sample:first-child strong{font-family:var(--sans)}.font-grid .font-sample:nth-child(3) strong{font-family:KaiTi,"Kaiti SC",var(--serif)}.font-grid .font-sample:last-child strong{font-family:var(--mono)}
+.font-sample[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.font-sample svg{position:absolute;right:5px;bottom:5px}
+.font-sample[aria-pressed=false] svg,.inkset [aria-pressed=false] svg{visibility:hidden}
+.preference i{width:40px;background:var(--line);padding:3px;border-radius:30px}.preference i:after{display:block;content:"";width:18px;height:18px;border-radius:50%;box-shadow:0 1px 4px #0002;background:var(--page)}.preference[aria-checked=true] i{background:var(--accent)}.preference[aria-checked=true] i:after{margin-left:auto}
+.keyrow kbd{padding:2px 8px;border:var(--hairline);border-radius:5px;background:var(--fill);font:13px var(--mono)}
+.selection-bar{width:fit-content;flex-wrap:wrap;padding:9px 14px;gap:7px}.selection-bar button{padding:8px;font-size:13px;flex-direction:column;min-width:48px}
+.underline{text-decoration:underline var(--underline) 2px;text-underline-offset:6px}.wave{text-decoration-style:wavy;text-decoration-thickness:1px}
+.inkset button,.avatar{width:32px;height:32px;border-radius:50%;background:var(--ink-yellow);color:var(--overlay)}
+.inkset button:nth-child(2){background:var(--ink-green)}.inkset button:nth-child(3){background:var(--ink-blue)}.inkset button:nth-child(4){background:var(--ink-rose)}
+.excerpt{border-left:3px solid var(--line);color:var(--tool);padding:0 0 0 14px;line-height:1.8}.compose,.definition{padding:20px}.compose textarea{resize:vertical;min-height:74px;width:100%;color:inherit;border:none;background:var(--fill);border-radius:8px;font:inherit;padding:12px;margin:16px 0}
+.actions small{margin:0 auto 0 0}.privacy,.count,.unit{font-size:13px;color:var(--tool)}.count,.unit{padding:8px 12px;background:var(--fill);border-radius:25px}.avatar{display:grid;place-items:center;background:var(--tint);color:var(--accent)}
+.note p,.footnote p,.definition p{margin-top:15px;line-height:1.8}.summary{justify-content:space-around;text-align:center}.summary b{font-size:21px;font-weight:550}.definition small{display:inline}
+.ask{margin-top:18px;background:var(--fill);padding:6px 12px;border-radius:24px}.ask input{min-width:0;flex:1}.ask button{padding:4px}.empty{display:grid;justify-items:center;gap:5px;color:var(--tool)}.empty svg{margin-bottom:8px}

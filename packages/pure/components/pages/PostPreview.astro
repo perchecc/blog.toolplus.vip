@@ -14,6 +14,8 @@ type Props<T extends CollectionKey> = {
 
 const { post, detailed = false, basePath = '/blog', class: className } = Astro.props
 const { id, data } = post
+const heroImage = 'heroImage' in data ? data.heroImage : undefined
+const language = 'language' in data ? data.language : undefined
 const { remarkPluginFrontmatter } = await render(post)
 const postDate = data.updatedDate ?? data.publishDate
 ---
@@ -21,26 +23,26 @@ const postDate = data.updatedDate ?? data.publishDate
 <li
   class={cn('post-preview', className)}
   style={detailed &&
-    data.heroImage?.color &&
-    `--preview-highlight:color-mix(in srgb,${data.heroImage.color} 40%,hsl(var(--foreground)/var(--un-text-opacity,1)));
-    --preview-highlight-bg:hsl(from ${data.heroImage.color} h s l/20%)`}
+    heroImage?.color &&
+    `--preview-highlight:color-mix(in srgb,${heroImage.color} 40%,hsl(var(--foreground)/var(--un-text-opacity,1)));
+    --preview-highlight-bg:hsl(from ${heroImage.color} h s l/20%)`}
 >
   <a
     class={cn(
       'block w-full relative group rounded-2xl border bg-background transition-colors ease-in-out px-5 py-2.5 hover:bg-muted hover:text-primary',
       detailed && 'max-sm:px-4 sm:py-5',
-      detailed && data.heroImage && 'max-md:pt-24'
+      detailed && heroImage && 'max-md:pt-24'
     )}
     href={`${basePath}/${id}`}
     data-astro-prefetch
   >
     {
-      detailed && data.heroImage && (
+      detailed && heroImage && (
         <Image
-          alt={data.heroImage.alt || data.title}
+          alt={heroImage.alt || data.title}
           class='cover-image absolute end-0 top-0 z-0 h-2/3 w-full rounded-2xl object-cover opacity-50 transition-opacity duration-300 group-hover:opacity-70 md:h-full md:w-3/5'
           loading='eager'
-          {...data.heroImage}
+          {...heroImage}
         />
       )
     }
@@ -52,7 +54,7 @@ const postDate = data.updatedDate ?? data.publishDate
 
       {/* title */}
       <div class='flex justify-between flex-grow'>
-        <div class={detailed && 'font-medium'}>
+        <div class={detailed ? 'font-medium' : undefined}>
           {data.draft && <span class='text-red-500'>(Draft) </span>}
           {data.title}
         </div>
@@ -85,7 +87,7 @@ const postDate = data.updatedDate ?? data.publishDate
             <p
               class={cn(
                 'line-clamp-2 text-sm text-muted-foreground sm:line-clamp-3',
-                data.heroImage && 'sm:me-24'
+                heroImage && 'sm:me-24'
               )}
             >
               {data.description}
@@ -97,10 +99,10 @@ const postDate = data.updatedDate ?? data.publishDate
                 {remarkPluginFrontmatter.minutesRead}
               </span>
               {/* language */}
-              {data.language && (
+              {language && (
                 <span class='flex items-center gap-1'>
                   <Icon name='earth' class='size-4' />
-                  {data.language}
+                  {language}
                 </span>
               )}
             </div>

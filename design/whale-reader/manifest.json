@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "whale-reader",
+  "name": "鲸鱼阅读",
+  "category": "Reading",
+  "description": "74 个组件，39 个用于阅读页，35 个参考微信读书。点击组件名称查看用法和代码。",
+  "source": {
+    "type": "local",
+    "origin": "鲸鱼的博客 · 阅读原型 V2"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "designTokens": "design-tokens.json",
+    "components": "components.html"
+  },
+  "usage": "USAGE.md",
+  "preview": {
+    "dir": "preview",
+    "pages": [
+      {
+        "path": "preview/colors.html",
+        "role": "colors",
+        "title": "阅读纸色"
+      },
+      {
+        "path": "preview/typography.html",
+        "role": "typography",
+        "title": "文章排版"
+      },
+      {
+        "path": "preview/spacing.html",
+        "role": "spacing",
+        "title": "间距与尺寸"
+      }
+    ]
+  },
+  "importMode": "normalized",
+  "componentsManifest": "components.manifest.json"
+}

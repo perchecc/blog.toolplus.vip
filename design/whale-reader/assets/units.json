@@ -1,0 +1,808 @@
+[
+  {
+    "id": "article-lead",
+    "name": "文章题头",
+    "use": "主题留给顶栏，标题聚焦文章要回答的问题。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><div class=\"lead\"><h1>为什么端口通了，SSH 还是连不上？</h1><div class=\"metadata\"><span>鲸鱼在游泳</span><i></i><time>2026 年 12 月 25 日</time><i></i><span>约 9 分钟</span></div></div></div></div>",
+    "wide": true,
+    "variants": [
+      [
+        "长标题",
+        "<div class=\"wr-flow\"><div class=\"wr-text\"><div class=\"lead\"><h1>走过四座城市以后，我如何重新理解长时间专注阅读这件事</h1><div class=\"metadata\"><span>鲸鱼在游泳</span><i></i><time>2026 年 12 月 25 日</time><i></i><span>约 15 分钟</span></div></div></div></div>"
+      ]
+    ]
+  },
+  {
+    "id": "byline",
+    "name": "作者与阅读时长",
+    "use": "日期去掉前导零，分隔点不参与朗读。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"metadata\"><span>鲸鱼在游泳</span><i></i><time>2026 年 12 月 25 日</time><i></i><span>约 9 分钟</span></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "heading",
+    "name": "章节标题",
+    "use": "标题跟随下段，避免独占一栏末行。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><h2>一、网络请求的路径</h2></div></div>",
+    "wide": false,
+    "variants": [
+      [
+        "小节",
+        "<div class=\"wr-flow\"><div class=\"wr-text\"><h3>先读懂请求的方向</h3></div></div>"
+      ]
+    ]
+  },
+  {
+    "id": "paragraph",
+    "name": "正文段落",
+    "use": "20 px 字号，1.94 倍行距。连续阅读的默认段落。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><p>出差时换了网络，网页能打开，SSH 却一直超时。看了一眼系统代理，发现已经关闭。</p></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "quotation",
+    "name": "引用段落",
+    "use": "保留正文基线，以左侧细线区分引文。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><blockquote>读到一半停下来，下一次翻开时，目光还会回到那一行。</blockquote></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "inline-link",
+    "name": "文内链接",
+    "use": "始终带下划线，颜色只作辅助提示。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\">参照<a href=\"#paragraph\">正文排版示例</a>。</div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "inline-code",
+    "name": "行内代码",
+    "use": "行内使用等宽字体，允许窄屏折行。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\">参数 <code>font-size</code> 控制字号。</div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "code-block",
+    "name": "代码块",
+    "use": "保留缩进，滚动阅读时长行独立横滚。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><pre><code>article {\n  line-height: 1.94;\n}</code></pre></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "list",
+    "name": "正文列表",
+    "use": "行距跟随正文，序号与文字分列。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><ol><li>找回刚才的段落</li><li>从小节继续阅读</li></ol></div></div>",
+    "wide": false,
+    "variants": [
+      [
+        "无序",
+        "<div class=\"wr-flow\"><div class=\"wr-text\"><ul><li>日间阅读</li><li>夜间阅读</li></ul></div></div>"
+      ]
+    ]
+  },
+  {
+    "id": "table",
+    "name": "表格容器",
+    "use": "表格在栏内滚动，避免把书页撑宽。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><div class=\"tab\"><table><thead><tr><th>版式</th><th>正文字号</th><th>行高</th></tr></thead><tbody><tr><td>连续</td><td>20 px</td><td>1.94</td></tr><tr><td>双栏</td><td>18 px</td><td>1.915</td></tr></tbody></table></div></div></div>",
+    "wide": true,
+    "variants": []
+  },
+  {
+    "id": "rule",
+    "name": "段落分隔线",
+    "use": "仅用于章节之间，文末自动隐藏。",
+    "group": "文章与排版",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\">前言<hr>正文</div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "topbar",
+    "name": "阅读顶栏",
+    "use": "左侧回到原封面，右侧切换文章。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<header class=\"wr-bar\">\n    <button data-go=\"home\" class=\"brand\" aria-label=\"鲸鱼的博客首页\">\n      <svg viewBox=\"0 0 36 28\" aria-hidden=\"true\" class=\"logo\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n        <path d=\"M1 13.2C1 7 5.7 3.7 12.1 4c6.4.3 9.9 3.7 13.2 9.5 2.3.4 3.3-1.2 3.3-2.7-2.1-.5-4.4-2.4-4.3-6 2.5-.1 5 1 5.6 3 .9-2.1 2.4-3.6 5-3.8.4 3.5-1 5.7-3.9 6.7.1 4.7-1.7 8-6.1 10.5-3.6 2.1-7.5 2.8-12.1 2C6.4 22.2 1 19 1 13.2Z\" fill=\"currentColor\"/>\n        <circle cx=\"8\" cy=\"11.6\" r=\"1.35\" fill=\"var(--page)\"/>\n        <path d=\"M1.8 15.4c5 2.6 9.6 1.5 12.5.1M17.3 17.1c.8 2.6 2.4 3.8 4.9 4.1\" stroke=\"var(--page)\" stroke-width=\"1.35\" stroke-linecap=\"round\"/>\n      </svg>\n      <span>鲸鱼的博客</span>\n    </button>\n    <i class=\"vr\"></i><span class=\"wr-context\">macOS TUN 网络排障</span>\n    <button class=\"wr-library\" data-go=\"articles\" aria-label=\"全部文章\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4v16M8 4v16m4-16h3v16h-3zM18 5l3 14\"></path></svg>全部文章</button><button class=\"wr-phone\" data-go=\"phone\" aria-label=\"阅读工具\" aria-expanded=\"false\">•••</button>\n  </header>",
+    "wide": true,
+    "variants": []
+  },
+  {
+    "id": "brand",
+    "name": "鲸鱼标识",
+    "use": "用于封面入口，保留鲸鱼蓝。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<button data-go=\"home\" class=\"brand\" aria-label=\"鲸鱼的博客首页\">\n      <svg viewBox=\"0 0 36 28\" aria-hidden=\"true\" class=\"logo\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n        <path d=\"M1 13.2C1 7 5.7 3.7 12.1 4c6.4.3 9.9 3.7 13.2 9.5 2.3.4 3.3-1.2 3.3-2.7-2.1-.5-4.4-2.4-4.3-6 2.5-.1 5 1 5.6 3 .9-2.1 2.4-3.6 5-3.8.4 3.5-1 5.7-3.9 6.7.1 4.7-1.7 8-6.1 10.5-3.6 2.1-7.5 2.8-12.1 2C6.4 22.2 1 19 1 13.2Z\" fill=\"currentColor\"/>\n        <circle cx=\"8\" cy=\"11.6\" r=\"1.35\" fill=\"var(--page)\"/>\n        <path d=\"M1.8 15.4c5 2.6 9.6 1.5 12.5.1M17.3 17.1c.8 2.6 2.4 3.8 4.9 4.1\" stroke=\"var(--page)\" stroke-width=\"1.35\" stroke-linecap=\"round\"/>\n      </svg>\n      <span>鲸鱼的博客</span>\n    </button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "library",
+    "name": "文库入口",
+    "use": "打开全部文章，支持标签与标题检索。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<button data-go=\"articles\" class=\"\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4v16M8 4v16m4-16h3v16h-3zM18 5l3 14\"></path></svg>全部文章</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "rail",
+    "name": "阅读工具栏",
+    "use": "桌面右侧竖排，窄屏由更多按钮展开。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<nav class=\"wr-rail\"><button data-go=\"toc\" class=\"\" aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button><button data-go=\"mode\" class=\"\" aria-label=\"双栏翻页阅读\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 4.5c3.3-.8 6.3-.6 9.5 1 3.2-1.6 6.2-1.8 9.5-1v15c-3.3-.8-6.3-.6-9.5 1-3.2-1.6-6.2-1.8-9.5-1v-15Zm9.5 1v15M5.7 9h3.2m-3.2 4H9m6-4h3.3M15 13h3.3\"></path></svg></button><button data-go=\"type\" class=\"\" aria-label=\"阅读设置\"><span class=\"letter\">A</span></button><button data-go=\"night\" class=\"\" aria-label=\"夜间模式\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 14a8.8 8.8 0 0 1-10.6-10.6A8.9 8.9 0 1 0 20.5 14Z\"></path></svg></button><button data-go=\"focus\" class=\"\" aria-label=\"专注模式 (F)\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3m12 4h3a1 1 0 0 0 1-1v-3\"></path></svg></button></nav>",
+    "wide": false,
+    "variants": [
+      [
+        "翻页中",
+        "<nav class=\"wr-rail\"><button data-go=\"toc\" class=\"\" aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button><button data-go=\"mode\" class=\"\" aria-label=\"上下滚动阅读\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.5 20h-10V4h12v7M7 8h5M7 12h4m7-1v10m-3-3 3 3 3-3\"></path></svg></button><button data-go=\"type\" class=\"\" aria-label=\"阅读设置\"><span class=\"letter\">A</span></button><button data-go=\"night\" class=\"\" aria-label=\"日间模式\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5\"></path></svg></button><button data-go=\"focus\" class=\"\" aria-label=\"专注模式 (F)\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3m12 4h3a1 1 0 0 0 1-1v-3\"></path></svg></button></nav>"
+      ],
+      [
+        "窄屏",
+        "<nav class=\"wr-rail\"><button data-go=\"toc\" class=\"\" aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button><button data-go=\"type\" class=\"\" aria-label=\"阅读设置\"><span class=\"letter\">A</span></button><button data-go=\"night\" class=\"\" aria-label=\"夜间模式\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 14a8.8 8.8 0 0 1-10.6-10.6A8.9 8.9 0 1 0 20.5 14Z\"></path></svg></button><button data-go=\"focus\" class=\"\" aria-label=\"专注模式 (F)\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3m12 4h3a1 1 0 0 0 1-1v-3\"></path></svg></button></nav>"
+      ]
+    ]
+  },
+  {
+    "id": "tool",
+    "name": "圆形工具按钮",
+    "use": "48 px 触控区域，悬停和键盘聚焦时显示名称。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-rail\"><button data-go=\"toc\" class=\"\" aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div>",
+    "wide": false,
+    "variants": [
+      [
+        "展开",
+        "<div class=\"wr-rail\"><button aria-expanded=\"true\" aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div>"
+      ],
+      [
+        "不可用",
+        "<div class=\"wr-rail\"><button disabled aria-label=\"目录\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div>"
+      ]
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": "窄屏更多菜单",
+    "use": "空间不足时合并阅读工具。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<button data-go=\"phone\" class=\"wr-phone\" aria-label=\"阅读工具\">•••</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "exit",
+    "name": "退出专注",
+    "use": "鼠标移向顶部时出现，也可按 Esc。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<button data-go=\"focus\" class=\"wr-leave\" aria-label=\"退出专注\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5\"></path></svg>退出专注</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "flash",
+    "name": "轻提示",
+    "use": "短时反馈不挤压段落，也不抢焦点。",
+    "group": "导航与工具",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-hint show\" role=\"status\">已恢复默认设置</div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "page-header",
+    "name": "页眉章节名",
+    "use": "显示双栏首行所在章节，长标题省略。",
+    "group": "书页与翻页",
+    "origin": "阅读页",
+    "html": "<div class=\"running\"><span class=\"wr-chapterName\">一、网络请求的路径</span></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "pager",
+    "name": "双栏翻页器",
+    "use": "按跨页计数，第一页禁用向前，末页进入下一篇。",
+    "group": "书页与翻页",
+    "origin": "阅读页",
+    "html": "<footer class=\"wr-pages\"><button data-go=\"prevPage\" class=\"\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 5-7 7 7 7\"></path></svg>上一页</button><span class=\"wr-pageNo\">3 / 8</span><button data-go=\"nextPage\" class=\"\">下一页<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"></path></svg></button></footer>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "neighbors",
+    "name": "篇末导航",
+    "use": "只在连续阅读的末尾出现。",
+    "group": "书页与翻页",
+    "origin": "阅读页",
+    "html": "<div class=\"prevnext\"><button data-go=\"post:0\" class=\"\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 5-7 7 7 7\"></path></svg>上一篇</button><button data-go=\"toc\" class=\"\">目录</button><button data-go=\"post:2\" class=\"\">下一篇<svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"></path></svg></button></div>",
+    "wide": true,
+    "variants": [
+      [
+        "首篇",
+        "<div class=\"prevnext\"><span></span><button data-go=\"toc\" class=\"\">目录</button><button data-go=\"post:1\" class=\"\">下一篇<svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"></path></svg></button></div>"
+      ],
+      [
+        "末篇",
+        "<div class=\"prevnext\"><button data-go=\"post:7\" class=\"\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 5-7 7 7 7\"></path></svg>上一篇</button><button data-go=\"toc\" class=\"\">目录</button><button data-go=\"articles\" class=\"\">全部文章</button></div>"
+      ]
+    ]
+  },
+  {
+    "id": "page-turn",
+    "name": "翻页按钮",
+    "use": "胶囊边框用于翻页，不作为主行动按钮。",
+    "group": "书页与翻页",
+    "origin": "阅读页",
+    "html": "<div class=\"wr-pages\"><button data-go=\"nextPage\" class=\"\">下一页<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"></path></svg></button></div>",
+    "wide": false,
+    "variants": [
+      [
+        "首页",
+        "<div class=\"wr-pages\"><button disabled><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 5-7 7 7 7\"></path></svg>上一页</button></div>"
+      ]
+    ]
+  },
+  {
+    "id": "page-counter",
+    "name": "页码",
+    "use": "等宽数字减少跳动，每个双栏计为一页。",
+    "group": "书页与翻页",
+    "origin": "阅读页",
+    "html": "<span class=\"wr-pageNo\">12 / 36</span>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "outline",
+    "name": "目录抽屉",
+    "use": "标题、搜索与章节列表组合，当前章节以蓝色显示。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<div class=\"tile\"><div class=\"panelhead\"><h2>目录</h2><button data-go=\"close\" class=\"close\" aria-label=\"关闭\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button></div><div class=\"wr-panelBody\"><label class=\"filter\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0Zm-1.8 4.7L21 21\"></path></svg><input type=\"search\" class=\"wr-filter\" placeholder=\"搜索小节\" autocomplete=\"off\"></label><button data-go=\"locate:h0\" class=\"item\"><span>文章开头</span></button><button data-go=\"locate:h1\" class=\"item on\"><span>一、网络请求的路径</span></button><button data-go=\"locate:h2\" class=\"item sub\"><span>系统代理与隧道</span></button><button data-go=\"locate:h3\" class=\"item\"><span>二、验证结果</span></button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "library-panel",
+    "name": "全部文章抽屉",
+    "use": "文章按发布日期排列，标题允许折行。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<div class=\"tile\"><div class=\"panelhead\"><h2>全部文章</h2><button data-go=\"close\" class=\"close\" aria-label=\"关闭\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button></div><div class=\"wr-panelBody\"><label class=\"filter\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0Zm-1.8 4.7L21 21\"></path></svg><input type=\"search\" class=\"wr-filter\" placeholder=\"搜索文章或标签\" autocomplete=\"off\"></label><button data-go=\"post:0\" class=\"item on\"><time>2026.12.25</time><span>为什么端口通了，SSH 还是连不上？</span></button><button data-go=\"post:1\" class=\"item\"><time>2026.12.18</time><span>一次长途旅行中的阅读习惯</span></button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "panel-head",
+    "name": "浮层标题栏",
+    "use": "关闭入口固定在右侧，设置面板可恢复默认。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<div class=\"panelhead\"><h2>阅读设置</h2><button data-go=\"reset\" class=\"reset\">恢复默认</button><button data-go=\"close\" class=\"close\" aria-label=\"关闭\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "search",
+    "name": "圆角搜索框",
+    "use": "输入即过滤，支持输入法与清空操作。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<label class=\"filter\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0Zm-1.8 4.7L21 21\"></path></svg><input type=\"search\" class=\"wr-filter\" placeholder=\"搜索小节\" autocomplete=\"off\"></label>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "chapter-row",
+    "name": "目录条目",
+    "use": "当前、子层级与普通条目分别处理。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<button data-go=\"locate:h0\" class=\"item\"><span>一、网络请求的路径</span></button>",
+    "wide": false,
+    "variants": [
+      [
+        "当前",
+        "<button data-go=\"locate:h0\" class=\"item on\"><span>一、网络请求的路径</span></button>"
+      ],
+      [
+        "子层级",
+        "<button data-go=\"locate:h1\" class=\"item sub\"><span>系统代理与隧道</span></button>"
+      ]
+    ]
+  },
+  {
+    "id": "article-row",
+    "name": "带日期的篇目",
+    "use": "日期置于标题上方，行高随标题自动增长。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<button data-go=\"post:0\" class=\"item\"><time>2026.12.25</time><span>为什么端口通了，SSH 还是连不上？</span></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "no-result",
+    "name": "无匹配结果",
+    "use": "保留搜索词和输入焦点。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<p class=\"nores\" role=\"status\">没有匹配的内容</p>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "dismiss",
+    "name": "关闭按钮",
+    "use": "有明确的无障碍名称，关闭后焦点回到触发处。",
+    "group": "目录与查找",
+    "origin": "阅读页",
+    "html": "<button data-go=\"close\" class=\"close\" aria-label=\"关闭\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "preferences",
+    "name": "排版面板",
+    "use": "在同一处试读纸色、字号、字体、行距和宽度。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"tile\"><div class=\"panelhead\"><h2>阅读设置</h2><button data-go=\"reset\" class=\"reset\">恢复默认</button><button data-go=\"close\" class=\"close\" aria-label=\"关闭\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button></div><div class=\"wr-panelBody\"><div class=\"setting\"><label>阅读背景</label><div class=\"theme\"><button data-go=\"paper:light\" class=\"chosen\"><i class=\"swatch light\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></i><span>纯白</span></button><button data-go=\"paper:rice\" class=\"\"><i class=\"swatch rice\"></i><span>暖纸</span></button><button data-go=\"paper:green\" class=\"\"><i class=\"swatch green\"></i><span>浅绿</span></button><button data-go=\"paper:dark\" class=\"\"><i class=\"swatch dark\"></i><span>夜间</span></button></div></div><div class=\"setting fields\"><label>字号</label><div class=\"stepper\"><button data-go=\"smaller\" class=\"\" aria-label=\"减小字号\">A<sup>−</sup></button><output>20</output><button data-go=\"bigger\" class=\"\" aria-label=\"增大字号\">A<sup>+</sup></button></div></div><div class=\"setting\"><label>字体</label><div class=\"choices\"><button data-go=\"face:sans\" class=\"on\">系统默认</button><button data-go=\"face:serif\" class=\"\">宋体</button><button data-go=\"face:kai\" class=\"\">楷体</button></div></div><div class=\"setting\"><label>行距</label><div class=\"choices\"><button data-go=\"line:1.65\" class=\"\">紧凑</button><button data-go=\"line:1.94\" class=\"on\">标准</button><button data-go=\"line:2.23\" class=\"\">宽松</button></div></div><div class=\"setting\"><label>阅读宽度</label><div class=\"choices\"><button data-go=\"width:small\" class=\"\">窄</button><button data-go=\"width:normal\" class=\"on\">标准</button><button data-go=\"width:large\" class=\"\">宽</button></div></div></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "paper",
+    "name": "纸色选择",
+    "use": "勾选状态和文字共同标识当前主题。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"setting\"><label>阅读背景</label><div class=\"theme\"><button data-go=\"paper:light\" class=\"chosen\"><i class=\"swatch light\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></i><span>纯白</span></button><button data-go=\"paper:rice\" class=\"\"><i class=\"swatch rice\"></i><span>暖纸</span></button><button data-go=\"paper:green\" class=\"\"><i class=\"swatch green\"></i><span>浅绿</span></button><button data-go=\"paper:dark\" class=\"\"><i class=\"swatch dark\"></i><span>夜间</span></button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "size",
+    "name": "字号步进器",
+    "use": "连续阅读 17 至 28 px，双栏自动减 2 px。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"setting fields\"><label>字号</label><div class=\"stepper\"><button data-go=\"smaller\" class=\"\" aria-label=\"减小字号\">A<sup>−</sup></button><output>20</output><button data-go=\"bigger\" class=\"\" aria-label=\"增大字号\">A<sup>+</sup></button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "face",
+    "name": "字体选择",
+    "use": "优先使用设备字体，缺字时回退。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"setting\"><label>字体</label><div class=\"choices\"><button data-go=\"face:sans\" class=\"on\">系统默认</button><button data-go=\"face:serif\" class=\"\">宋体</button><button data-go=\"face:kai\" class=\"\">楷体</button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "leading",
+    "name": "行距选择",
+    "use": "紧凑 1.65、标准 1.94、宽松 2.23。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"setting\"><label>行距</label><div class=\"choices\"><button data-go=\"line:1.65\" class=\"\">紧凑</button><button data-go=\"line:1.94\" class=\"on\">标准</button><button data-go=\"line:2.23\" class=\"\">宽松</button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "measure",
+    "name": "版心选择",
+    "use": "仅在足够宽的视口显示。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<div class=\"setting\"><label>阅读宽度</label><div class=\"choices\"><button data-go=\"width:small\" class=\"\">窄</button><button data-go=\"width:normal\" class=\"on\">标准</button><button data-go=\"width:large\" class=\"\">宽</button></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "reset",
+    "name": "恢复默认",
+    "use": "恢复默认参数，保留当前阅读位置。",
+    "group": "阅读设置",
+    "origin": "阅读页",
+    "html": "<button data-go=\"reset\" class=\"reset\">恢复默认</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "jacket",
+    "name": "书籍封面",
+    "use": "仅用于书架与书籍资料，博客原封面保持原样。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"jacket\"><small>鲸鱼文集</small><b>沿海漫读</b><svg viewBox=\"0 0 36 28\" aria-hidden=\"true\" class=\"logo\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n        <path d=\"M1 13.2C1 7 5.7 3.7 12.1 4c6.4.3 9.9 3.7 13.2 9.5 2.3.4 3.3-1.2 3.3-2.7-2.1-.5-4.4-2.4-4.3-6 2.5-.1 5 1 5.6 3 .9-2.1 2.4-3.6 5-3.8.4 3.5-1 5.7-3.9 6.7.1 4.7-1.7 8-6.1 10.5-3.6 2.1-7.5 2.8-12.1 2C6.4 22.2 1 19 1 13.2Z\" fill=\"currentColor\"/>\n        <circle cx=\"8\" cy=\"11.6\" r=\"1.35\" fill=\"var(--page)\"/>\n        <path d=\"M1.8 15.4c5 2.6 9.6 1.5 12.5.1M17.3 17.1c.8 2.6 2.4 3.8 4.9 4.1\" stroke=\"var(--page)\" stroke-width=\"1.35\" stroke-linecap=\"round\"/>\n      </svg></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "book-info",
+    "name": "书籍资料行",
+    "use": "封面、作者与进度组合。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"book-info\"><div class=\"jacket\"><small>鲸鱼文集</small><b>沿海漫读</b><svg viewBox=\"0 0 36 28\" aria-hidden=\"true\" class=\"logo\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n        <path d=\"M1 13.2C1 7 5.7 3.7 12.1 4c6.4.3 9.9 3.7 13.2 9.5 2.3.4 3.3-1.2 3.3-2.7-2.1-.5-4.4-2.4-4.3-6 2.5-.1 5 1 5.6 3 .9-2.1 2.4-3.6 5-3.8.4 3.5-1 5.7-3.9 6.7.1 4.7-1.7 8-6.1 10.5-3.6 2.1-7.5 2.8-12.1 2C6.4 22.2 1 19 1 13.2Z\" fill=\"currentColor\"/>\n        <circle cx=\"8\" cy=\"11.6\" r=\"1.35\" fill=\"var(--page)\"/>\n        <path d=\"M1.8 15.4c5 2.6 9.6 1.5 12.5.1M17.3 17.1c.8 2.6 2.4 3.8 4.9 4.1\" stroke=\"var(--page)\" stroke-width=\"1.35\" stroke-linecap=\"round\"/>\n      </svg></div><div><b>沿海漫读</b><p>鲸鱼在游泳</p><div class=\"reading-progress\"><progress value=\"36\" max=\"100\"></progress><small>36%</small></div></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "progress",
+    "name": "阅读进度",
+    "use": "配合文字百分比，避免仅靠颜色传达位置。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"reading-progress\"><progress value=\"36\" max=\"100\"></progress><small>36%</small></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "continue",
+    "name": "续读入口",
+    "use": "回到上次停下的章节。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<button data-go=\"resume\" class=\"primary\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 4.5c3.3-.8 6.3-.6 9.5 1 3.2-1.6 6.2-1.8 9.5-1v15c-3.3-.8-6.3-.6-9.5 1-3.2-1.6-6.2-1.8-9.5-1v-15Zm9.5 1v15M5.7 9h3.2m-3.2 4H9m6-4h3.3M15 13h3.3\"></path></svg>继续阅读</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "shelf",
+    "name": "加入书架",
+    "use": "书架与收藏分开表达。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<button data-go=\"shelf\" class=\"outline\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16M12 4v16\"></path></svg>加入书架</button>",
+    "wide": false,
+    "variants": [
+      [
+        "已加入",
+        "<button data-go=\"shelf\" class=\"outline\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg>已在书架</button>"
+      ]
+    ]
+  },
+  {
+    "id": "fold",
+    "name": "分卷标题",
+    "use": "展示卷名与展开状态。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<details class=\"volume\" open><summary>第一卷　沿岸</summary><button data-go=\"locate:h0\" class=\"item\"><span>夜航</span></button><button data-go=\"locate:h1\" class=\"item on\"><span>清晨的防波堤</span></button></details>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "permission",
+    "name": "受限章节",
+    "use": "保留章节名，锁与禁用语义共同提示。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<button class=\"locked\" disabled>第三章　海上来信<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2\"></path></svg></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "mark-tab",
+    "name": "目录与书签切换",
+    "use": "切换时沿用同一个抽屉。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"choices\"><button data-go=\"tab:0\" class=\"on\">目录</button><button data-go=\"tab:1\" class=\"\">书签</button><button data-go=\"tab:2\" class=\"\">笔记</button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "bookmark",
+    "name": "书签定位",
+    "use": "书签保留所在段落和阅读百分比。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"note-row\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18l-6-4-6 4z\"></path></svg><div>第二章　清晨的防波堤<small>读至 36%　·　第 12 页</small></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "match",
+    "name": "全文搜索命中",
+    "use": "突出匹配词并提供上下文。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<div class=\"result\"><small>第一卷　夜航</small>船驶进<mark>海雾</mark>以后，能见度越来越低。</div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "jump",
+    "name": "进度跳转",
+    "use": "在进度轴上预览目标位置。",
+    "group": "书架与章节",
+    "origin": "微信读书参考",
+    "html": "<label class=\"slider\">进度<input type=\"range\" min=\"0\" max=\"100\" value=\"36\"><output>36%</output></label>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "font-range",
+    "name": "字号滑杆",
+    "use": "拖动时同步显示数字，方向键微调。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<label class=\"slider\">字号<input type=\"range\" min=\"14\" max=\"32\" value=\"20\"><output>20</output></label>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "font-provider",
+    "name": "字库分类",
+    "use": "以字型分类，展示本地可用字型。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<div class=\"choices\"><button data-go=\"provider:0\" class=\"on\">全部</button><button data-go=\"provider:1\" class=\"\">黑体</button><button data-go=\"provider:2\" class=\"\">宋体</button><button data-go=\"provider:3\" class=\"\">楷体</button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "font-sample",
+    "name": "字体样张",
+    "use": "中英文与数字用同一字号试读。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<button class=\"font-sample\" aria-pressed=\"true\"><strong>海上 Moon 08</strong><small>宋体</small><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "font-grid",
+    "name": "字体选择网格",
+    "use": "并排对比字体，用勾选确认当前选项。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<div class=\"font-grid\"><button class=\"font-sample\" aria-pressed=\"false\"><strong>沿海漫读</strong><small>系统默认</small><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button class=\"font-sample\" aria-pressed=\"true\"><strong>沿海漫读</strong><small>宋体</small><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button class=\"font-sample\" aria-pressed=\"false\"><strong>沿海漫读</strong><small>楷体</small><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button class=\"font-sample\" aria-pressed=\"false\"><strong>沿海漫读</strong><small>等宽</small><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "switch",
+    "name": "阅读偏好开关",
+    "use": "用于段落想法等独立的二值偏好。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<button class=\"preference\" role=\"switch\" aria-checked=\"false\">显示段落想法<i></i></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "layout-choice",
+    "name": "版式选择",
+    "use": "单栏和双栏互斥，窄屏只开放连续阅读。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<div class=\"choices\"><button data-go=\"layout:flow\" class=\"on\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.5 20h-10V4h12v7M7 8h5M7 12h4m7-1v10m-3-3 3 3 3-3\"></path></svg>连续</button><button data-go=\"layout:spread\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 4.5c3.3-.8 6.3-.6 9.5 1 3.2-1.6 6.2-1.8 9.5-1v15c-3.3-.8-6.3-.6-9.5 1-3.2-1.6-6.2-1.8-9.5-1v-15Zm9.5 1v15M5.7 9h3.2m-3.2 4H9m6-4h3.3M15 13h3.3\"></path></svg>双栏</button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "shortcut",
+    "name": "快捷键提示",
+    "use": "只在帮助区展示键位。",
+    "group": "字体与偏好",
+    "origin": "微信读书参考",
+    "html": "<div class=\"keyrow\">进入专注<kbd>F</kbd>退出<kbd>Esc</kbd></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "selection",
+    "name": "选文菜单",
+    "use": "选中文字后就近显示，保留复制、划线、想法、查询和提问入口。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"selection-bar\"><button data-go=\"copy\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v13H8zM4 16V3h12\"></path></svg>复制</button><button data-go=\"underline\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4v7a6 6 0 0 0 12 0V4M4 21h16\"></path></svg>划线</button><button data-go=\"pen\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 15 12-12 4 4L9 19l-6 2 2-6m10-10 4 4M5 15l4 4\"></path></svg>想法</button><button data-go=\"search\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0Zm-1.8 4.7L21 21\"></path></svg>查询</button><button data-go=\"spark\" class=\"\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4c.6 5 2 7 7 8-5 1-6.4 3-7 8-1-5-2-7-7-8 5-1 6-3 7-8zm9-2v6m-3-3h6\"></path></svg>问一问</button></div>",
+    "wide": true,
+    "variants": []
+  },
+  {
+    "id": "highlight",
+    "name": "高亮标记",
+    "use": "浅色底纹为选文提供轻量强调。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\">海雾散去，<mark>远处的灯塔</mark>慢慢显出轮廓。</div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "underline",
+    "name": "划线样式",
+    "use": "细线避开文字笔画，区分实线与波浪线。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"wr-flow\"><div class=\"wr-text\"><span class=\"underline\">远处的灯塔</span></div></div>",
+    "wide": false,
+    "variants": [
+      [
+        "波浪线",
+        "<div class=\"wr-flow\"><div class=\"wr-text\"><span class=\"underline wave\">远处的灯塔</span></div></div>"
+      ]
+    ]
+  },
+  {
+    "id": "pen-choices",
+    "name": "划线工具",
+    "use": "切换划线方式时保留选区。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"choices\"><button data-go=\"lineStyle:0\" class=\"on\">高亮</button><button data-go=\"lineStyle:1\" class=\"\">直线</button><button data-go=\"lineStyle:2\" class=\"\">波浪线</button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "mark-colors",
+    "name": "标记色板",
+    "use": "保存颜色选择时同时显示勾号。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"inkset\"><button aria-label=\"麦黄\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button aria-label=\"竹青\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button aria-label=\"雾蓝\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button><button aria-label=\"浅绯\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 13 5 5L20 6\"></path></svg></button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "excerpt",
+    "name": "摘录卡片",
+    "use": "引用正文与出处保持关联。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<blockquote class=\"excerpt\">海雾散去，远处的灯塔慢慢显出轮廓。<small>沿海漫读　·　夜航</small></blockquote>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "thought",
+    "name": "想法编辑器",
+    "use": "输入框附带选文来源，示例不保存。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"tile\"><div class=\"compose\"><blockquote class=\"excerpt\">海雾散去，远处的灯塔慢慢显出轮廓。<small>沿海漫读　·　夜航</small></blockquote><textarea maxlength=\"300\" placeholder=\"写下此刻的想法…\" aria-label=\"想法\"></textarea><div class=\"actions\"><small>0 / 300</small><button data-go=\"save\" class=\"primary\">保存</button></div></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "visibility",
+    "name": "想法可见范围",
+    "use": "默认仅自己可见，公开前需单独确认。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<button data-go=\"privacy\" class=\"privacy\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2\"></path></svg>仅自己可见<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 9 7 7 7-7\"></path></svg></button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "thought-count",
+    "name": "段落想法计数",
+    "use": "靠段末出现，可由读者主动关闭。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<button data-go=\"comment\" class=\"count\" aria-label=\"12 条想法\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v13H9l-5 4V4zm4 5h8m-8 4h5\"></path></svg> 12</button>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "author",
+    "name": "作者摘要",
+    "use": "以文字头像呈现署名与时间。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"note-row\"><span class=\"avatar\">鲸</span><div>鲸鱼在游泳<small>今天 09:42</small></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "note",
+    "name": "笔记条目",
+    "use": "按章节聚合选文、想法及回跳位置。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"note\"><blockquote class=\"excerpt\">海雾散去，远处的灯塔慢慢显出轮廓。<small>沿海漫读　·　夜航</small></blockquote><p>先记住这个画面，再回来读下一段。</p><small>第 12 页　·　仅自己可见</small></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "notes-head",
+    "name": "笔记统计",
+    "use": "统计独立于阅读正文。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"summary\"><div><b>18</b><small>划线</small></div><div><b>6</b><small>想法</small></div><div><b>2</b><small>书签</small></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "footnote",
+    "name": "脚注与释义",
+    "use": "就近展开补充说明，关闭后保留上下文。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<details class=\"footnote\"><summary>海雾 <sup>1</sup></summary><p>海面附近空气中的水汽凝结形成的雾。</p></details>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "dictionary",
+    "name": "词语查询",
+    "use": "保留原文位置，浮层显示释义。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"tile\"><div class=\"definition\"><b>灯塔</b>　<small>dēng tǎ</small><p>为船舶指示方向、标示危险的塔形航标。</p></div></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "ask",
+    "name": "选文提问",
+    "use": "让问题和引用成对出现，示例不连接模型。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"compose\"><blockquote class=\"excerpt\">海雾散去，远处的灯塔慢慢显出轮廓。<small>沿海漫读　·　夜航</small></blockquote><label class=\"ask\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4c.6 5 2 7 7 8-5 1-6.4 3-7 8-1-5-2-7-7-8 5-1 6-3 7-8zm9-2v6m-3-3h6\"></path></svg><input aria-label=\"向选段提问\" placeholder=\"围绕这段内容提问\"><button data-go=\"up\" class=\"unit\" aria-label=\"提交问题\"><svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 15 7-7 7 7\"></path></svg></button></label></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "note-actions",
+    "name": "笔记操作栏",
+    "use": "复制、收藏、分享相互独立。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"actions\"><button data-go=\"copy\" class=\"unit\" aria-label=\"复制摘录\"><svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v13H8zM4 16V3h12\"></path></svg></button><button data-go=\"star\" class=\"unit\" aria-label=\"收藏\"><svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 3 6 6 .8-4.5 4.6 1 6.6-5.5-3-5.5 3 1-6.6L3 9.8 9 9z\"></path></svg></button><button data-go=\"share\" class=\"unit\" aria-label=\"分享\"><svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9\"></path></svg></button></div>",
+    "wide": false,
+    "variants": []
+  },
+  {
+    "id": "empty-notes",
+    "name": "空笔记",
+    "use": "空状态给出下一步操作，不在正文插入引导。",
+    "group": "选文与想法",
+    "origin": "微信读书参考",
+    "html": "<div class=\"empty\"><svg aria-hidden=\"true\" width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 15 12-12 4 4L9 19l-6 2 2-6m10-10 4 4M5 15l4 4\"></path></svg><b>还没有笔记</b><small>选中一段文字，写下你的第一条想法。</small></div>",
+    "wide": false,
+    "variants": []
+  }
+]

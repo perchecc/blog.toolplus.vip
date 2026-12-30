@@ -1,0 +1,10 @@
+{
+  "name": "whale-reader",
+  "private": true,
+  "type": "commonjs",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node source/build.cjs",
+    "test": "node source/check.cjs"
+  }
+}

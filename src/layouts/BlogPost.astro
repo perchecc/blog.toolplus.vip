@@ -1,74 +1,150 @@
 ---
-import type { MarkdownHeading } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
-// Plugin styles
+import { ui } from '@/components/whale/ui'
+
 import 'katex/dist/katex.min.css'
 
-import { MediumZoom } from 'astro-pure/advanced'
-import { ArticleBottom, Copyright, Hero, TOC } from 'astro-pure/components/pages'
 import config from 'virtual:config'
-import PageLayout from '@/layouts/ContentLayout.astro'
-import { Comment, PageInfo } from '@/components/waline'
+
+import BaseHead from '@/components/BaseHead.astro'
+import { Comment } from '@/components/waline'
+
+import '../../design/whale-reader/tokens.css'
+import '../../design/whale-reader/assets/reader.css'
+import '@/assets/styles/blog-reader.css'
 
 interface Props {
   post: CollectionEntry<'blog'>
   posts: CollectionEntry<'blog'>[]
-  headings: MarkdownHeading[]
   remarkPluginFrontmatter: Record<string, unknown>
 }
-
-const {
-  post: { id, data },
-  posts,
-  headings,
-  remarkPluginFrontmatter
-} = Astro.props
-
-const {
-  description,
-  heroImage,
-  publishDate,
-  title,
-  updatedDate,
-  draft: isDraft,
-  comment: enableComment
-} = data
-
-const socialImage = heroImage
-  ? typeof heroImage.src === 'string'
-    ? heroImage.src
-    : heroImage.src.src
-  : config.socialCard
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString()
-const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-text-opacity))'
+const { post, posts, remarkPluginFrontmatter } = Astro.props
+const { title, description, heroImage, publishDate, updatedDate, draft, tags, comment } = post.data
+const socialImage = heroImage?.src.src ?? config.socialCard
+const [subject, heading] = ui.parts(post.data)
+const date = (d: Date) => d.toISOString().slice(0, 10)
+const minutes = Number.parseInt(String(remarkPluginFrontmatter.minutesRead), 10) || 1
+const entries = posts.map(({ id, data }) => ({
+  title: data.title,
+  tags: data.tags,
+  date: date(data.publishDate),
+  url: '/blog/' + id
+}))
+const current = posts.findIndex(({ id }) => id === post.id)
+const prev = entries[current - 1]
+const next = entries[current + 1]
+const comments = !draft && comment && config.integ.waline.enable
 ---
 
-<PageLayout
-  meta={{ articleDate, description, ogImage: socialImage, title }}
-  highlightColor={primaryColor}
-  back='/blog'
->
-  {!!headings.length && <TOC {headings} slot='sidebar' />}
-
-  <Hero {data} {remarkPluginFrontmatter} slot='header'>
-    <Fragment slot='description'>
-      {!isDraft && enableComment && <PageInfo comment class='mt-1' />}
-    </Fragment>
-  </Hero>
-
-  <slot />
-
-  <Fragment slot='bottom'>
-    {/* Copyright */}
-    <Copyright {data} />
-    {/* Article recommend */}
-    <ArticleBottom collections={posts} {id} class='mt-3 sm:mt-6' />
-    { /* Comment */
-    !isDraft && enableComment && <Comment class='mt-3 sm:mt-6' />}
-  </Fragment>
-
-  <slot name='bottom-sidebar' slot='bottom-sidebar' />
-</PageLayout>
-
-{config.integ.mediumZoom.enable && <MediumZoom />}
+<!doctype html>
+<html lang={config.locale.lang} data-theme='light' data-mode='scroll'>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      ogImage={socialImage}
+      articleDate={publishDate.toISOString()}
+    />
+    {updatedDate && <meta property='article:modified_time' content={updatedDate.toISOString()} />}
+    {prev && <link rel='prev' href={prev.url} />}
+    {next && <link rel='next' href={next.url} />}
+  </head>
+  <body>
+    <div id='reader' data-current={current} data-entries={JSON.stringify(entries)}>
+      <header id='bar' data-pagefind-ignore>
+        <a href='/' class='brand' aria-label='返回书架'>
+          <Fragment set:html={ui.whale} /><span>鲸鱼阅读</span>
+        </a>
+        <i class='vr'></i><span id='context'>{subject}</span>
+        <a
+          href='/?view=articles'
+          id='library'
+          data-go='articles'
+          aria-label='全部文章'
+          set:html={ui.library}
+        />
+        <button id='phone' data-go='phone' aria-label='阅读工具' aria-expanded='false'>•••</button>
+      </header>
+      <main id='sheet' aria-label='文章阅读区'>
+        <div class='running' data-pagefind-ignore><span id='chapterName'></span></div>
+        <div id='clip'>
+          <article id='flow' lang={post.data.language || 'zh-CN'}>
+            <Fragment
+              set:html={ui.lead(heading, date(publishDate).split('-'), minutes, config.author)}
+            />
+            <div id='text'><slot /></div>
+            <nav class='prevnext' aria-label='文章导航' data-pagefind-ignore>
+              {
+                prev ? (
+                  <a href={prev.url} title={prev.title}>
+                    <Fragment set:html={ui.icon('left', 15)} />
+                    上一篇
+                  </a>
+                ) : (
+                  <span />
+                )
+              }
+              <button data-go='toc'>目录</button>
+              {
+                next ? (
+                  <a href={next.url} title={next.title}>
+                    下一篇
+                    <Fragment set:html={ui.icon('right', 15)} />
+                  </a>
+                ) : (
+                  <a href='/?view=articles'>全部文章</a>
+                )
+              }
+            </nav>
+          </article>
+        </div>
+        <Fragment set:html={ui.pager} />
+        <footer class='post-end'>
+          <div class='attribution'>
+            {
+              tags.map((tag) => (
+                <a data-pagefind-filter='tag' href={'/tags/' + tag}>
+                  {tag}
+                </a>
+              ))
+            }
+            <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' rel='license'
+              >CC BY-NC-SA 4.0</a
+            >
+            <button id='share-link'>复制链接</button>
+          </div>
+          {
+            comments && (
+              <details id='discussion'>
+                <summary>评论</summary>
+                <template id='comment-template'>
+                  <Comment />
+                </template>
+              </details>
+            )
+          }
+        </footer>
+      </main>
+      <nav id='rail' aria-label='阅读工具'></nav>
+      <button
+        data-go='focus'
+        id='leave'
+        aria-label='退出专注模式'
+        tabindex='-1'
+        set:html={ui.exit}
+      />
+    </div>
+    <div id='shade' hidden></div>
+    <aside id='drawer' role='dialog' aria-modal='true' hidden></aside>
+    <div id='hint' role='status'></div>
+    <dialog id='photo' aria-label='原图'>
+      <button aria-label='关闭大图' set:html={ui.icon('close')} /><img alt='' />
+    </dialog>
+    <script>
+      import '../../design/whale-reader/assets/components.js'
+      import '../../design/whale-reader/assets/reader.js'
+      import '../scripts/blog-reader.js'
+    </script>
+  </body>
+</html>

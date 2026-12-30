@@ -1,0 +1,40 @@
+---
+import { ui } from './ui'
+
+interface Props {
+  id: string
+  label: string
+}
+const { id, label } = Astro.props
+---
+
+<dialog id={id} aria-labelledby={label}>
+  <button class='dismiss' aria-label='关闭' set:html={ui.icon('close', 17)} />
+  <div class='inside'><slot /></div>
+</dialog>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((trigger) => {
+    const panel = document.getElementById(trigger.dataset.open || '')
+    if (!(panel instanceof HTMLDialogElement)) return
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    trigger.setAttribute('aria-controls', panel.id)
+    trigger.addEventListener('click', () => {
+      panel.showModal()
+      panel.scrollTop = 0
+    })
+  })
+  document.querySelectorAll('dialog').forEach((panel) => {
+    panel.querySelector('.dismiss')?.addEventListener('click', () => panel.close())
+    panel.addEventListener('click', (e) => {
+      if (e.target !== panel) return
+      const box = panel.getBoundingClientRect()
+      if (
+        e.clientX < box.left ||
+        e.clientX > box.right ||
+        e.clientY < box.top ||
+        e.clientY > box.bottom
+      )
+        panel.close()
+    })
+  })
+</script>

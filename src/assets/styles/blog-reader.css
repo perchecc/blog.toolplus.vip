@@ -1,0 +1,202 @@
+/* Markdown and site integrations. The paper, navigation and panels come from Whale Reader. */
+html body {
+  font-family: var(--sans);
+}
+#bar a,
+.prevnext a,
+.attribution a,
+#matches a {
+  color: inherit;
+  text-decoration: none;
+}
+#library,
+.prevnext a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#bar a:hover,
+.prevnext a:hover,
+.attribution a:hover,
+#matches a:is(.on, :hover) {
+  color: var(--accent);
+}
+#text :is(h1, h2, h3, h4, h5, h6) .anchor {
+  position: absolute;
+  opacity: 0;
+  margin-left: 0.4em;
+  font-size: 0.8em;
+  text-decoration: none;
+}
+#text :is(h1, h2, h3, h4, h5, h6):hover .anchor,
+#text .anchor:focus-visible {
+  opacity: 0.7;
+}
+#text img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+  max-height: 74vh;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+#photo {
+  background: var(--page);
+  border: 0;
+  border-radius: var(--radius-field);
+  padding: 8px;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+#photo::backdrop {
+  background: #10151fcc;
+}
+#photo img {
+  display: block;
+  max-width: 92vw;
+  max-height: 90vh;
+  cursor: zoom-out;
+}
+#photo button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--ink);
+  background: var(--page);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+#text .astro-code {
+  position: relative;
+  break-inside: avoid;
+  max-width: 100%;
+  overflow: visible !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  margin: 1.28em 0 1.7em;
+}
+#text .astro-code pre {
+  margin: 0;
+}
+#text .astro-code :is(.language, .collapse-toggle) {
+  display: none;
+}
+#text .astro-code .title {
+  font: 13px/2 var(--sans);
+  color: var(--tool);
+}
+#text .copy {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  opacity: 0;
+  background: var(--page);
+  color: var(--tool);
+  border: var(--hairline);
+  border-radius: 8px;
+  padding: 7px;
+  transition: opacity 0.15s;
+}
+#text .astro-code:hover .copy,
+#text .copy:focus-visible {
+  opacity: 1;
+}
+#text .copy svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+#text .copy .success,
+#text .copy.copied .ready {
+  display: none;
+}
+#text .copy.copied .success {
+  display: block;
+  color: var(--accent);
+}
+[data-theme='dark'] #text .astro-code span {
+  color: var(--shiki-dark, inherit) !important;
+}
+#text .katex-display {
+  overflow: auto;
+  max-width: 100%;
+}
+.post-end {
+  margin-top: 32px;
+  color: var(--tool);
+  font: 14px/1.8 var(--sans);
+}
+.attribution {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.attribution [rel='license'] {
+  margin-left: auto;
+}
+#discussion {
+  margin-top: 24px;
+  border-top: var(--hairline);
+  padding: 16px 0;
+}
+#discussion summary {
+  cursor: pointer;
+  width: fit-content;
+}
+#discussion #waline {
+  margin-top: 18px;
+  --waline-white: var(--page);
+  --waline-color: var(--ink);
+  --waline-theme-color: var(--accent);
+  --waline-active-color: var(--accent);
+  --waline-bg-color: var(--page);
+  --waline-bg-color-light: var(--fill);
+  --waline-bg-color-hover: var(--hover);
+  --waline-border-color: var(--line);
+}
+[data-mode='book'] .post-end,
+.quiet .post-end,
+.quiet .prevnext {
+  display: none;
+}
+[data-mode='book'] #text .astro-code {
+  margin-block: 1em;
+}
+[data-mode='book'] #text .astro-code pre {
+  margin: 0;
+}
+[data-mode='book'] #text img {
+  max-height: calc(100dvh - var(--head) - var(--foot) - var(--run) - var(--bottom) - 3em);
+}
+@media (hover: none) {
+  #text .copy {
+    opacity: 1;
+  }
+}
+@media (max-width: 620px) {
+  .attribution [rel='license'] {
+    margin-left: 0;
+  }
+  #text .anchor {
+    display: none;
+  }
+}
+#text .tab {
+  display: block;
+  min-width: 0;
+}
+#text img:focus-visible {
+  outline: 2px solid var(--accent);
+}
+#text :is(th, td) {
+  overflow-wrap: anywhere;
+}
+#text .astro-code .line {
+  font-size: inherit;
+}
+#text [data-language='text'] span {
+  color: inherit;
+}

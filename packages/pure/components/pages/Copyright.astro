@@ -13,11 +13,12 @@ interface Props<T extends CollectionKey> {
 }
 
 const {
-  data: { heroImage, title, publishDate },
+  data,
   class: className
 } = Astro.props
 
-const image = typeof heroImage?.src === 'string' ? heroImage?.src : (heroImage?.src?.src ?? '')
+const { title, publishDate } = data
+const image = 'heroImage' in data ? (data.heroImage?.src.src ?? '') : ''
 
 const shares = {
   weibo: {

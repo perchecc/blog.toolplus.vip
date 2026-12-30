@@ -1,0 +1,12 @@
+{
+  "colorPrimary": "#2779d3",
+  "colorPrimaryBg": "#eaf3ff",
+  "colorLink": "#2779d3",
+  "colorInfo": "#2779d3",
+  "colorTextBase": "#303236",
+  "colorBgBase": "#ffffff",
+  "fontFamily": "-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Hiragino Sans GB\",Arial,sans-serif",
+  "fontFamilyCode": "\"SFMono-Regular\",Menlo,Consolas,\"PingFang SC\",\"Microsoft YaHei\",monospace",
+  "fontSize": 20,
+  "borderRadius": 9
+}

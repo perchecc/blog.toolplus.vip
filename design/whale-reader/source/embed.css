@@ -1,0 +1,118 @@
+/* The kit is embedded in Open Design at a variable width and fixed height. */
+#kit-group {
+  display: none;
+}
+@media (max-width: 1160px), (max-height: 760px) {
+  .sidebar {
+    display: none;
+  }
+  main {
+    margin-left: 0;
+    padding: 0 clamp(14px, 3vw, 34px) 48px;
+  }
+  .toolbox {
+    padding: 15px 0;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: var(--page);
+  }
+  #kit-group {
+    display: block;
+    min-width: 0;
+    max-width: 45%;
+    padding: 0 10px;
+    border: var(--hairline);
+    border-radius: 9px;
+    color: var(--ink);
+    background: var(--page);
+    font: 14px var(--sans);
+    height: 38px;
+  }
+  .toolbox .filter {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 425px;
+  }
+  .intro {
+    padding: 16px 0 12px;
+  }
+  .intro h1 {
+    font-size: 23px;
+  }
+  .intro p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+  .sectionTitle {
+    margin: 21px 0 12px;
+  }
+  .sectionTitle h2 {
+    font-size: 17px;
+  }
+  .example {
+    min-height: 122px;
+    padding: 18px;
+  }
+  .example[data-example='article-lead'] {
+    padding: 24px clamp(18px, 4vw, 48px);
+  }
+  .example .lead h1 {
+    font-size: clamp(20px, 3vw, 28px);
+  }
+  .caption {
+    padding: 12px 15px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  dialog {
+    max-height: 94dvh;
+  }
+}
+@media (min-width: 760px) and (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .toolbox {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+  .toolbox .filter {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+    height: 33px;
+  }
+  #kit-group {
+    max-width: 54%;
+    height: 33px;
+  }
+  .intro h1 {
+    font-size: 21px;
+  }
+  .sectionTitle {
+    margin: 15px 0 10px;
+  }
+  .example .lead .metadata {
+    margin-top: 10px;
+    gap: 7px;
+  }
+  .example .wr-rail {
+    gap: 5px;
+  }
+  .filters button {
+    padding: 5px 10px;
+  }
+}

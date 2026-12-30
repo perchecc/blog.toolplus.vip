@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets'
+import config from 'virtual:config'
+
+import BaseHead from '@/components/BaseHead.astro'
+import { ui } from '@/components/whale/ui'
+import avatar from '@/assets/avatar.jpg'
+
+import '../../design/whale-reader/tokens.css'
+import '../../design/whale-reader/assets/extension.css'
+import '@/assets/styles/whale.css'
+
+interface Props {
+  page: 'shelf' | 'about' | 'ai'
+  title: string
+  description: string
+}
+const { page, title, description } = Astro.props
+const pages = [
+  ['shelf', '书架', '/'],
+  ['articles', '全部文章', '/?view=articles'],
+  ['ai', 'AI 实践', '/ai'],
+  ['about', '关于我', '/about']
+]
+---
+
+<!doctype html>
+<html lang={config.locale.lang} data-theme='light'>
+  <head>
+    <BaseHead {title} {description} />
+    <script is:inline>
+      try {
+        if (JSON.parse(sessionStorage.getItem('whale:appearance') || '{}').theme === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body class={page} data-mode='A'>
+    <header data-pagefind-ignore>
+      <div class='wrap'>
+        <a class='brand' href='/'><Fragment set:html={ui.whale} />鲸鱼阅读</a>
+        <nav aria-label='主导航'>
+          {
+            pages.map(([key, name, href]) => (
+              <a data-page={key} aria-current={page === key ? 'true' : undefined} href={href}>
+                {name}
+              </a>
+            ))
+          }
+        </nav>
+        <form class='filter' action='/' role='search'>
+          <button aria-label='搜索'><Fragment set:html={ui.icon('search', 17)} /></button>
+          <input
+            type='search'
+            name='q'
+            id='query'
+            placeholder='搜索书名或文章'
+            aria-label='搜索书名或文章'
+            autocomplete='off'
+          />
+        </form>
+        <button id='theme' aria-label='切换夜间模式'
+          ><span class='light-icon' set:html={ui.icon('night', 21)} /><span
+            class='dark-icon'
+            set:html={ui.icon('day', 21)}
+          /></button
+        >
+        <a class='profile' href='/about' aria-label={'关于' + config.author}
+          ><Image src={avatar} alt='' width={80} height={80} loading='eager' /></a
+        >
+      </div>
+    </header>
+    <main class='wrap'><slot /></main>
+    <script>
+      import '../scripts/whale.js'
+    </script>
+  </body>
+</html>
